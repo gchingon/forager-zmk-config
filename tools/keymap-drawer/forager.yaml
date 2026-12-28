@@ -12,14 +12,14 @@ layers:
   - O
   - P
   - {t: A, h: '$$phosphor:regular/control$$'}
-  - {t: S, h: '$$phosphor:regular/option$$'}
+  - {t: S, h: '$$phosphor:regular/arrow-fat-up$$'}
   - {t: D, h: '$$phosphor:regular/command$$'}
   - {t: F, h: '$$phosphor:regular/arrow-fat-up$$'}
   - G
   - H
   - {t: J, h: '$$phosphor:regular/arrow-fat-up$$'}
   - {t: K, h: '$$phosphor:regular/command$$'}
-  - {t: L, h: '$$phosphor:regular/option$$'}
+  - {t: L, h: '$$phosphor:regular/arrow-fat-up$$'}
   - {t: ;, h: '$$phosphor:regular/control$$'}
   - {t: Z, h: '$$mdi:flash$$'}
   - X
@@ -31,41 +31,41 @@ layers:
   - ','
   - .
   - {t: /, h: '$$mdi:flash$$'}
-  - {t: '$$mdi:keyboard-space$$', h: SYM}
-  - {t: ↹, h: '$$phosphor:regular/control$$'}
-  - {t: ⏎, h: '$$phosphor:regular/arrow-fat-up$$'}
+  - {t: ↹, h: SYM}
+  - {t: '$$mdi:keyboard-space$$', h: FNC}
+  - {t: ⏎, h: FNC}
   - {t: Bspc, h: NAV}
   SYM:
-  - '!'
-  - '@'
-  - '#'
-  - $
-  - '%'
-  - ^
-  - '&'
-  - '*'
-  - (
-  - )
-  - {t: '=', h: '$$phosphor:regular/control$$'}
-  - {t: _, h: '$$phosphor:regular/option$$'}
-  - {t: '{', h: '$$phosphor:regular/command$$'}
-  - {t: '[', h: '$$phosphor:regular/arrow-fat-up$$'}
-  - /
+  - Shift + 1
+  - Shift + 2
+  - Shift + 3
+  - Shift + 4
+  - Shift + 5
+  - Shift + 6
+  - Shift + 7
+  - Shift + 8
+  - Shift + 9
+  - Shift + 0
+  - {t: ']', h: Ctrl/Cmd}
+  - {t: Shift + ', h: '$$phosphor:regular/arrow-fat-up$$'}
+  - {t: Shift + -, h: Cmd/Ctrl}
+  - {t: '-', h: '$$phosphor:regular/arrow-fat-up$$'}
+  - '['
   - \
-  - {t: ']', h: '$$phosphor:regular/arrow-fat-up$$'}
-  - {t: '}', h: '$$phosphor:regular/command$$'}
-  - {t: '-', h: '$$phosphor:regular/option$$'}
-  - {t: ':', h: '$$phosphor:regular/control$$'}
-  - '~'
-  - '|'
+  - {t: '=', h: '$$phosphor:regular/arrow-fat-up$$'}
+  - {t: Shift + =, h: Cmd/Ctrl}
+  - {t: '''', h: '$$phosphor:regular/arrow-fat-up$$'}
+  - {t: Shift + Z, h: Ctrl/Cmd}
+  - Shift + `
+  - Shift + \
   - '`'
+  - Q
   - ''''
-  - '-'
-  - +
-  - '"'
-  - <
-  - '>'
-  - '?'
+  - Shift + ]
+  - Shift + Q
+  - Shift + W
+  - Shift + E
+  - Shift + [
   - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -136,15 +136,15 @@ layers:
   - $$mdi:play-pause$$
   - {t: '$$mdi:skip-forward$$', h: Reset}
   - $$mdi:volume-high$$
+  - ''
   - {type: held}
   - ''
   - ''
-  - {type: held}
   MSE: ['', Back Click, Middle Click, Forward Click, '', '', Scroll ↑, Mouse ↑, '', '', Scroll ←, '$$phosphor:regular/mouse-left-click$$', Scroll ↓, '$$phosphor:regular/mouse-right-click$$',
     Scroll →, '', Mouse ←, Mouse ↓, Mouse →, '', Ctrl/Cmd, '$$phosphor:regular/option$$', Cmd/Ctrl, '$$phosphor:regular/arrow-fat-up$$', '', '', '', '', '', '', '',
     '$$phosphor:regular/mouse-left-click$$', '$$phosphor:regular/mouse-right-click$$', Toggle MSE]
 combos:
-- p: [12, 13]
+- p: [28, 29]
   k: Delete
   l: [BASE]
 - p: [21, 22]
@@ -153,13 +153,16 @@ combos:
 - p: [22, 23]
   k: Paste
   l: [BASE]
-- p: [6, 7, 8]
-  k: Scroll ↑
-  l: [BASE, MSE]
-  a: top
-  o: 0.4
+- p: [21, 23]
+  k: Cut
+  l: [BASE]
+  a: bottom
+  o: 0.2
 - p: [16, 17]
   k: Esc
+  l: [BASE]
+- p: [0, 1]
+  k: Cmd + Alt + Esc
   l: [BASE]
 - p: [10, 11, 12]
   k: ⏎
@@ -169,19 +172,88 @@ combos:
   k: Caps Word
   l: [BASE]
   draw_separate: true
-- p: [21, 23]
-  k: Cut
+- p: [10, 19]
+  k: Shift + 9
   l: [BASE]
-  a: bottom
-  o: 0.2
+- p: [11, 18]
+  k: Shift + 0
+  l: [BASE]
+- p: [12, 17]
+  k: '-'
+  l: [BASE]
+- p: [13, 16]
+  k: '='
+  l: [BASE]
+- p: [14, 15]
+  k: '['
+  l: [BASE]
+- p: [2, 7]
+  k: Shift + -
+  l: [BASE]
+- p: [3, 6]
+  k: Shift + =
+  l: [BASE]
+- p: [5, 4]
+  k: Shift + ]
+  l: [BASE]
+- p: [23, 26]
+  k: ''''
+  l: [BASE]
+- p: [24, 25]
+  k: \
+  l: [BASE]
+- p: [1, 2, 3]
+  k: F18
+  l: [BASE]
+- p: [11, 12, 13]
+  k: F21
+  l: [BASE]
+- p: [21, 22, 23]
+  k: F22
+  l: [BASE]
+- p: [6, 7, 8]
+  k: F23
+  l: [BASE]
+- p: [16, 17, 18]
+  k: F24
+  l: [BASE]
+- p: [26, 27, 28]
+  k: KP 0
+  l: [BASE]
+- p: [31, 32]
+  k: Toggle MSE
+  l: [BASE, MSE]
+- p: [30, 33]
+  k: F13
+  l: [BASE]
+- p: [31, 33]
+  k: F14
+  l: [BASE]
+- p: [30, 31]
+  k: F15
+  l: [BASE]
+- p: [32, 33]
+  k: F16
+  l: [BASE]
+- p: [30, 32]
+  k: F17
+  l: [BASE]
+- p: [30, 32, 33]
+  k: F19
+  l: [BASE]
+- p: [30, 31, 32, 33]
+  k: F20
+  l: [BASE]
+- p: [6, 7, 8]
+  k: Scroll ↑
+  l: [MSE]
+  a: top
+  o: 0.4
 - p: [26, 27, 28]
   k: Scroll ↓
-  l: [BASE, MSE]
+  l: [MSE]
   a: bottom
   o: 0.2
-- p: [0, 1]
-  k: Esc
-  l: [BASE]
 - p: [14, 15]
   k: {t: Soft Off, h: Hold 3s}
   l: [FNC]
@@ -195,25 +267,6 @@ combos:
   l: [FNC]
   a: top
   o: 0.5
-- p: [12, 17]
-  k: Sticky Shift
-  l: [BASE]
-  draw_separate: true
-- p: [23, 26]
-  k: {t: Snake, h: 400ms}
-  l: [BASE]
-  a: bottom
-  o: 0.2
-- p: [13, 16]
-  k: {t: Kebab, h: 400ms}
-  l: [BASE]
-  a: top
-  o: 0.1
-- p: [3, 6]
-  k: {t: Camel, h: 400ms}
-  l: [BASE]
-  a: top
-  o: 0.1
 - p: [0, 1, 2]
   k: $$mdi:apple$$
   l: [FNC]
@@ -224,6 +277,3 @@ combos:
   l: [FNC]
   a: top
   o: 0.2
-- p: [0, 1]
-  k: Toggle MSE
-  l: [MSE]

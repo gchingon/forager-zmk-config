@@ -1,3 +1,5 @@
+/* macOS runs the Dvorak input source: Cmd shortcuts use DV_* (see ../dvorak.h) so they hit the
+ * key that TYPES the Dvorak letter/bracket. Only the macOS (middle) binding of each os-key is changed. */
 #define OSKEY_HMR_PROPS           \
     tapping-term-ms = <230>;      \
     quick-tap-ms = <150>;         \
@@ -84,19 +86,19 @@
         ok_copy: os_key_copy {
             compatible = "zmk,behavior-os-key";
             #binding-cells = <0>;
-            bindings = <&kp LC(C)>, <&kp LG(C)>, <&kp LC(C)>;
+            bindings = <&kp LC(C)>, <&kp LG(DV_C)>, <&kp LC(C)>;
         };
 
         ok_cut: os_key_cut {
             compatible = "zmk,behavior-os-key";
             #binding-cells = <0>;
-            bindings = <&kp LC(X)>, <&kp LG(X)>, <&kp LC(X)>;
+            bindings = <&kp LC(X)>, <&kp LG(DV_X)>, <&kp LC(X)>;
         };
 
         ok_paste: os_key_paste {
             compatible = "zmk,behavior-os-key";
             #binding-cells = <0>;
-            bindings = <&kp LC(V)>, <&kp LG(V)>, <&kp LC(V)>;
+            bindings = <&kp LC(V)>, <&kp LG(DV_V)>, <&kp LC(V)>;
         };
 
         ok_screenshot: os_key_screenshot {
@@ -114,25 +116,25 @@
         ok_back: os_key_back {
             compatible = "zmk,behavior-os-key";
             #binding-cells = <0>;
-            bindings = <&kp LA(LEFT)>, <&kp LG(LBKT)>, <&kp LA(LEFT)>;
+            bindings = <&kp LA(LEFT)>, <&kp LG(DV_LBKT)>, <&kp LA(LEFT)>;
         };
 
         ok_forward: os_key_forward {
             compatible = "zmk,behavior-os-key";
             #binding-cells = <0>;
-            bindings = <&kp LA(RIGHT)>, <&kp LG(RBKT)>, <&kp LA(RIGHT)>;
+            bindings = <&kp LA(RIGHT)>, <&kp LG(DV_RBKT)>, <&kp LA(RIGHT)>;
         };
 
         ok_prev_tab_gui: os_key_prev_tab_gui {
             compatible = "zmk,behavior-os-key";
             #binding-cells = <0>;
-            bindings = <&kp LC(LS(TAB))>, <&kp LG(LS(LBKT))>, <&kp LC(LS(TAB))>;
+            bindings = <&kp LC(LS(TAB))>, <&kp LG(LS(DV_LBKT))>, <&kp LC(LS(TAB))>;
         };
 
         ok_next_tab_gui: os_key_next_tab_gui {
             compatible = "zmk,behavior-os-key";
             #binding-cells = <0>;
-            bindings = <&kp LC(TAB)>, <&kp LG(LS(RBKT))>, <&kp LC(TAB)>;
+            bindings = <&kp LC(TAB)>, <&kp LG(LS(DV_RBKT))>, <&kp LC(TAB)>;
         };
 
         ok_del_line: os_key_del_line {
