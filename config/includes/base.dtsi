@@ -16,6 +16,7 @@
 #define MEH(k) LC(LA(LS(k)))
 #define MEH_MOD LA(LS(LCTRL))
 
+#include "../dvorak.h"   /* DV_*: OS is Dvorak, board sends QWERTY positions */
 #include "mouse.dtsi"
 #include "oskey.dtsi"
 #include "hold-taps.dtsi"
@@ -76,14 +77,7 @@
         };
     };
 
-   cond_layers {
-        compatible = "zmk,conditional-layers";
-        // Define FNC layer as tri-state
-        func_tristate {
-            if-layers = <SYM NAV>;
-            then-layer = <FNC>;
-        };
-    };
+    /* FNC = hold either inner thumb (Space / Enter). No SYM+NAV tri-layer any more. */
 
     keymap {
         compatible = "zmk,keymap";
@@ -94,27 +88,23 @@
 // ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭───────────────┬───────────────┬───────────────┬─────────────┬───────────────╮
      &kp Q,        &kp W,        &kp E,        &kp R,        &kp T,            &kp Y,           &kp U,          &kp I,        &kp O,           &kp P,      \
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├───────────────┼───────────────┼───────────────┼─────────────┼───────────────┤
-     OS_HML_OUTER(A), &hml LALT S,  OS_HML_INNER(D), &hml LSHFT F, &kp G,            &kp H,           &hmr RSHFT J, OS_HMR_INNER(K), &hmr LALT L,  OS_HMR_OUTER(SEMI),\
+     OS_HML_OUTER(A), &hml LSHFT S, OS_HML_INNER(D), &hml LSHFT F, &kp G,            &kp H,           &hmr LSHFT J, OS_HMR_INNER(K), &hmr LSHFT L,  OS_HMR_OUTER(SEMI),\
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├───────────────┼───────────────┼───────────────┼─────────────┼───────────────┤
      &hml MEH_MOD Z,             &kp X,        &kp C,        &kp V,        &kp B,            &kp N,           &kp M,          &kp COMMA,      &kp DOT,     &hmr MEH_MOD SLASH, \
 // ╰─────────────┴─────────────┴─────────────┼─────────────┼─────────────┤   ├───────────────┼───────────────┼───────────────┴─────────────┴───────────────╯
-                                 &trans,      &lth SYM SPACE, &hp RCTRL TAB,  &hp LSHFT ENTER,  &rth NAV BSPC,   &trans
+                                 &trans,      &lth SYM TAB, &lth FNC SPACE,  &rth FNC ENTER,  &rth NAV BSPC,   &trans
 //                             ╰─────────────┴─────────────┴─────────────╯   ╰───────────────┴───────────────┴─────────────╯
             )>;
         };
 
         symbol {
           display-name = "SYM";
+          /* every symbol goes through DV_*: the OS is Dvorak, so the QWERTY [ key types '/' etc. */
           bindings = <LAYER_FROM36( \
-// ╭───────────────┬───────────────┬───────────────┬────────────────────┬───────────────╮   ╭───────────────┬────────────────────┬────────────────────┬────────────────────┬────────────────────╮
-    &kp EXCL,        &kp AT_SIGN,     &kp HASH,        &kp DLLR,           &kp PRCNT,         &kp CARET,       &kp AMPS,            &kp ASTERISK,          &kp LPAR,             &kp RPAR,      \
-// ├───────────────┼───────────────┼───────────────┼────────────────────┼───────────────┤   ├───────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┤
-    OS_HML_OUTER(EQUAL), &hml LALT UNDER, OS_HML_INNER(LBRC), &hml LSHFT LBKT,   &kp SLASH,          &kp BSLH,        &hmr LSHFT RBKT,    OS_HMR_INNER(RBRC),    &hmr LALT MINUS,     OS_HMR_OUTER(COLON), \
-// ├───────────────┼───────────────┼───────────────┼────────────────────┼───────────────┤   ├───────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┤
-      &kp TILDE,       &kp PIPE,       &kp GRAVE,       &kp SQT,            &kp MINUS,         &kp PLUS,        &kp DOUBLE_QUOTES,  &kp LESS_THAN,       &kp GREATER_THAN,     &kp QUESTION,    \
-// ╰───────────────┴───────────────┴───────────────┼────────────────────┼───────────────┤   ├───────────────┼────────────────────┴────────────────────┴────────────────────┴────────────────────╯
+    &kp DV_EXCL,     &kp DV_AT,       &kp DV_HASH,     &kp DV_DLLR,        &kp DV_PCT,        &kp DV_CRT,      &kp DV_AMPS,         &kp DV_STAR,           &kp DV_LPAR,          &kp DV_RPAR,   \
+    OS_HML_OUTER(DV_EQUAL), &hml LSHFT DV_UNDER, OS_HML_INNER(DV_LBRC), &hml LSHFT DV_LBKT, &kp DV_SLASH, &kp DV_BSLH, &hmr LSHFT DV_RBKT, OS_HMR_INNER(DV_RBRC), &hmr LSHFT DV_MINUS, OS_HMR_OUTER(DV_COLON), \
+    &kp DV_TILDE,    &kp DV_PIPE,     &kp DV_GRAVE,    &kp DV_SQT,         &kp DV_MINUS,      &kp DV_PLUS,     &kp DV_DQT,          &kp DV_LT,             &kp DV_GT,            &kp DV_QMARK,  \
                                        &trans,          &trans,             &trans,              &trans,        &trans,             &trans       \
-//                                 ╰───────────────┴────────────────────┴───────────────╯   ╰───────────────┴────────────────────┴───────────────╯
          )>;
       };
 

@@ -16,30 +16,31 @@
       __VA_ARGS__ \
   };
 
+/* Typing chords wait for CHORD_IDLE ms without any other key first, so rolls inside a word never fire.
+ * Thumb chords (kanata triggers) use the shorter THUMB_IDLE.
+ * Pairs are PHYSICAL positions; the Dvorak letters they type are noted where it matters.   */
+#define CHORD_IDLE 250
+#define THUMB_IDLE 150
+
 /{
   combos {
     compatible = "zmk,combos";
 
-    COMBO(delete,            &kp DELETE,         LM2 LM1,            BASE,              40, 100)
-    COMBO(copy,              &ok_copy,           LB3 LB2,            BASE,              50, 120)
-    COMBO(paste,             &ok_paste,          LB2 LB1,            BASE,              50, 120)
-    COMBO(scroll_up,         &msc SCRL_UP,       RT1 RT2 RT3,        BASE MSE,          50, 180, slow-release;)
-    COMBO(escape,            &kp ESC,            RM1 RM2,            BASE,              40, 0)
-    COMBO(enter,             &kp ENTER,          LM4 LM3 LM2,        BASE,              40, 220, slow-release;)
-    COMBO(caps_word,         &caps_word,         LM2 LM1 RM1 RM2,    BASE,              50, 0)
-    COMBO(cut,               &ok_cut,            LB3 LB1,            BASE,              40, 120)
-    COMBO(scroll_down,       &msc SCRL_DOWN,     RB1 RB2 RB3,        BASE MSE,          40, 180, slow-release;)
-    COMBO(escape_left,       &kp ESC,            LT4 LT3,            BASE,              40, 200, slow-release;)
+    /* ---- generated from rx/chords.tsv by rx/gen-chords.py: editing, symbols, case-mode triggers,
+     *      the mouse toggle and the thumb chords (do not edit combos-generated.dtsi by hand) ----
+     * thumbs left to right: 1 = Tab/SYM  2 = Space/FNC  3 = Enter/FNC  4 = Bksp/NAV.
+     * Case modes live in kanata (the zmk-case-mode module assumes a QWERTY host); the firmware only sends F18/F21-F24/KP0. */
+#include "combos-generated.dtsi"
+
+    /* ---- mouse layer scrolling (hand-written, MSE layer only: on BASE the same keys are the snake_case / dot.case chords) ---- */
+    COMBO(scroll_up,         &msc SCRL_UP,       RT1 RT2 RT3,        MSE,               50, CHORD_IDLE, slow-release;)
+    COMBO(scroll_down,       &msc SCRL_DOWN,     RB1 RB2 RB3,        MSE,               40, CHORD_IDLE, slow-release;)
+
+    /* ---- FNC layer ---- */
     COMBO(softoff,           &soft_off_hold 0 0, LM0 RM0,            FNC,               1000, 200)
     COMBO(indbat,            &ind_bat,           LT2 RT2,            FNC,               100, 200)
     COMBO(indcon,            &ind_con,           LT1 RT1,            FNC,               100, 200)
-    COMBO(sticky_shift,      &sk LSHFT,          LM2 RM2,             BASE,              55, 120)
-    // BASE-only, 45 ms chord window + 400 ms hold. Short chords consume the letters.
-    COMBO(snake_case,        &case_snake_hold 0 0, LB1 RB1,           BASE,              45, 150)
-    COMBO(kebab_case,        &case_kebab_hold 0 0, LM1 RM1,           BASE,              45, 150)
-    COMBO(camel_case,        &case_camel_hold 0 0, LT1 RT1,           BASE,              45, 150)
-    COMBO(os_mac,            &os_sel OS_MAC,     LT4 LT3 LT2,         FNC,               80, 200)
-    COMBO(os_linux,          &os_sel OS_LIN,     RT2 RT3 RT4,         FNC,               80, 200)
-    COMBO(tog_mse_layer,     &tog MSE,           LT4 LT3,            MSE,               40, 200, slow-release;)
+    COMBO(os_mac,            &os_sel OS_MAC,     LT4 LT3 LT2,        FNC,               80, 200)
+    COMBO(os_linux,          &os_sel OS_LIN,     RT2 RT3 RT4,        FNC,               80, 200)
   };
 };
