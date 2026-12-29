@@ -13,12 +13,12 @@ layers:
   - P
   - {t: A, h: '$$phosphor:regular/control$$'}
   - {t: S, h: '$$phosphor:regular/arrow-fat-up$$'}
-  - {t: D, h: '$$phosphor:regular/command$$'}
-  - {t: F, h: '$$phosphor:regular/arrow-fat-up$$'}
+  - {t: D, h: '$$phosphor:regular/option$$'}
+  - {t: F, h: Cmd/Ctrl}
   - G
   - H
-  - {t: J, h: '$$phosphor:regular/arrow-fat-up$$'}
-  - {t: K, h: '$$phosphor:regular/command$$'}
+  - {t: J, h: Cmd/Ctrl}
+  - {t: K, h: '$$phosphor:regular/option$$'}
   - {t: L, h: '$$phosphor:regular/arrow-fat-up$$'}
   - {t: ;, h: '$$phosphor:regular/control$$'}
   - {t: Z, h: '$$mdi:flash$$'}
@@ -50,12 +50,12 @@ layers:
   - Shift + 0
   - {t: ']', h: Ctrl/Cmd}
   - {t: Shift + ', h: '$$phosphor:regular/arrow-fat-up$$'}
-  - {t: Shift + -, h: Cmd/Ctrl}
-  - {t: '-', h: '$$phosphor:regular/arrow-fat-up$$'}
+  - {t: Shift + -, h: '$$phosphor:regular/option$$'}
+  - {t: '-', h: Cmd/Ctrl}
   - '['
   - \
-  - {t: '=', h: '$$phosphor:regular/arrow-fat-up$$'}
-  - {t: Shift + =, h: Cmd/Ctrl}
+  - {t: '=', h: Cmd/Ctrl}
+  - {t: Shift + =, h: '$$phosphor:regular/option$$'}
   - {t: '''', h: '$$phosphor:regular/arrow-fat-up$$'}
   - {t: Shift + Z, h: Ctrl/Cmd}
   - Shift + `
@@ -86,14 +86,14 @@ layers:
   - '9'
   - '0'
   - {t: StartLn, h: '$$phosphor:regular/control$$'}
-  - {t: Prev Word, h: '$$phosphor:regular/option$$'}
-  - {t: Del Word, h: '$$phosphor:regular/command$$'}
-  - {t: Next Word, h: '$$phosphor:regular/arrow-fat-up$$'}
+  - {t: Prev Word, h: '$$phosphor:regular/arrow-fat-up$$'}
+  - {t: Del Word, h: '$$phosphor:regular/option$$'}
+  - {t: Next Word, h: Cmd/Ctrl}
   - EndLn
   - ←
-  - {t: ↓, h: '$$phosphor:regular/arrow-fat-up$$'}
-  - {t: ↑, h: '$$phosphor:regular/command$$'}
-  - {t: →, h: '$$phosphor:regular/option$$'}
+  - {t: ↓, h: Cmd/Ctrl}
+  - {t: ↑, h: '$$phosphor:regular/option$$'}
+  - {t: →, h: '$$phosphor:regular/arrow-fat-up$$'}
   - {t: Del Line, h: '$$phosphor:regular/control$$'}
   - Back
   - Prev Tab
@@ -123,14 +123,14 @@ layers:
   - F9
   - {t: F10, h: '$$mdi:bluetooth-off$$'}
   - Ctrl/Cmd
+  - $$phosphor:regular/arrow-fat-up$$
   - $$phosphor:regular/option$$
   - Cmd/Ctrl
-  - $$phosphor:regular/arrow-fat-up$$
   - {t: F11, h: Boot}
   - {t: F12, h: Boot}
-  - $$phosphor:regular/arrow-fat-up$$
   - Cmd/Ctrl
   - $$phosphor:regular/option$$
+  - $$phosphor:regular/arrow-fat-up$$
   - Ctrl/Cmd
   - $$mdi:volume-medium$$
   - {t: '$$mdi:skip-backward$$', h: Reset}
@@ -170,9 +170,9 @@ layers:
   - Mouse →
   - ''
   - Ctrl/Cmd
+  - $$phosphor:regular/arrow-fat-up$$
   - $$phosphor:regular/option$$
   - Cmd/Ctrl
-  - $$phosphor:regular/arrow-fat-up$$
   - ''
   - ''
   - ''
@@ -241,7 +241,7 @@ combos:
   k: Esc
   l: [BASE]
 - p: [0, 1]
-  k: Cmd + Alt + Esc
+  k: Force Quit
   l: [BASE]
 - p: [10, 11, 12]
   k: ⏎
@@ -282,46 +282,46 @@ combos:
   k: \
   l: [BASE]
 - p: [1, 2, 3]
-  k: F18
+  k: F18 camelCase
   l: [BASE]
 - p: [11, 12, 13]
-  k: F21
+  k: F21 kebab
   l: [BASE]
 - p: [21, 22, 23]
-  k: F22
+  k: F22 SC-KEBAB
   l: [BASE]
 - p: [6, 7, 8]
-  k: F23
+  k: F23 snake
   l: [BASE]
 - p: [16, 17, 18]
-  k: F24
+  k: F24 SC_SNAKE
   l: [BASE]
 - p: [26, 27, 28]
-  k: KP 0
+  k: KP0 dot.case
   l: [BASE]
 - p: [32, 33]
   k: Toggle MSE
   l: [BASE, MSE]
 - p: [31, 34]
-  k: F13
+  k: F13 Hub
   l: [BASE]
 - p: [32, 34]
-  k: F14
+  k: F14 OBS
   l: [BASE]
 - p: [31, 32]
-  k: F15
+  k: F15 Apps
   l: [BASE]
 - p: [33, 34]
-  k: F16
+  k: F16 Yabai
   l: [BASE]
 - p: [31, 33]
-  k: F17
+  k: F17 Raycast
   l: [BASE]
 - p: [31, 33, 34]
-  k: F19
+  k: F19 Sys
   l: [BASE]
 - p: [31, 32, 33, 34]
-  k: F20
+  k: F20 Panic
   l: [BASE]
 - p: [6, 7, 8]
   k: Scroll ↑
