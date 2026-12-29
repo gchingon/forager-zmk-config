@@ -8,8 +8,8 @@ draw_config:
   key_ry: 6.0
   dark_mode: true
   n_columns: 2
-  separate_combo_diagrams: false
-  combo_diagrams_scale: 3
+  separate_combo_diagrams: true
+  combo_diagrams_scale: 2
   inner_pad_w: 2.0
   inner_pad_h: 2.0
   outer_pad_w: 30.0
@@ -362,6 +362,20 @@ parse_config:
     QUES: '?'
   zmk_remove_keycode_prefix: []
   zmk_keycode_map:
+    F13: F13 Hub
+    F14: F14 OBS
+    F15: F15 Apps
+    F16: F16 Yabai
+    F17: F17 Raycast
+    F18: F18 camelCase
+    F19: F19 Sys
+    F20: F20 Panic
+    F21: F21 kebab
+    F22: F22 SC-KEBAB
+    F23: F23 snake
+    F24: F24 SC_SNAKE
+    KP_N0: KP0 dot.case
+    LG(LA(ESC)): Force Quit
     C_MUTE: $$mdi:volume-off$$
     C_PP: $$mdi:play-pause$$
     C_PLAY: $$mdi:play$$

@@ -1,4 +1,4 @@
-# Draw keymap diagrams using keymap-drawer ZMK user config workflow
+# Draw keymap diagrams with keymap-drawer, then add the chord legend (tools/keymap-drawer/draw.py)
 name: Draw ZMK keymaps
 on:
   workflow_dispatch:
@@ -8,16 +8,28 @@ on:
       - "config/*.dtsi"
       - "config/includes/*.dtsi"
       - "config/hardware_layouts/**"
+      - "config/dvorak.h"
       - "tools/keymap-drawer/config.yaml"
+      - "tools/keymap-drawer/draw.py"
+      - ".github/workflows/draw-keymaps.yml"
 
 jobs:
   draw:
-    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@main
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-    with:
-      keymap_patterns: 'config/*.keymap'
-      config_path: tools/keymap-drawer/config.yaml
-      output_folder: tools/keymap-drawer
-      draw_args: "toucan:'-d config/hardware_layouts/toucan.dtsi'"
-      amend_commit: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install keymap-drawer==0.23.0
+      - run: python tools/keymap-drawer/draw.py
+      - name: Commit the drawings
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/keymap-drawer/*.svg tools/keymap-drawer/*.yaml
+          git diff --cached --quiet && exit 0
+          git commit -m "keymap drawings"
+          git push

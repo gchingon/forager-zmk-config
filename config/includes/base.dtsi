@@ -88,7 +88,7 @@
 // ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭───────────────┬───────────────┬───────────────┬─────────────┬───────────────╮
      &kp Q,        &kp W,        &kp E,        &kp R,        &kp T,            &kp Y,           &kp U,          &kp I,        &kp O,           &kp P,      \
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├───────────────┼───────────────┼───────────────┼─────────────┼───────────────┤
-     OS_HML_OUTER(A), &hml LSHFT S, OS_HML_INNER(D), &hml LSHFT F, &kp G,            &kp H,           &hmr LSHFT J, OS_HMR_INNER(K), &hmr LSHFT L,  OS_HMR_OUTER(SEMI),\
+     OS_HML_OUTER(A), &hml LSHFT S, &hml LALT D,    OS_HML_INNER(F), &kp G,            &kp H,           OS_HMR_INNER(J), &hmr LALT K, &hmr LSHFT L,  OS_HMR_OUTER(SEMI),\
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├───────────────┼───────────────┼───────────────┼─────────────┼───────────────┤
      &hml MEH_MOD Z,             &kp X,        &kp C,        &kp V,        &kp B,            &kp N,           &kp M,          &kp COMMA,      &kp DOT,     &hmr MEH_MOD SLASH, \
 // ╰─────────────┴─────────────┴─────────────┼─────────────┼─────────────┤   ├───────────────┼───────────────┼───────────────┴─────────────┴───────────────╯
@@ -102,7 +102,7 @@
           /* every symbol goes through DV_*: the OS is Dvorak, so the QWERTY [ key types '/' etc. */
           bindings = <LAYER_FROM36( \
     &kp DV_EXCL,     &kp DV_AT,       &kp DV_HASH,     &kp DV_DLLR,        &kp DV_PCT,        &kp DV_CRT,      &kp DV_AMPS,         &kp DV_STAR,           &kp DV_LPAR,          &kp DV_RPAR,   \
-    OS_HML_OUTER(DV_EQUAL), &hml LSHFT DV_UNDER, OS_HML_INNER(DV_LBRC), &hml LSHFT DV_LBKT, &kp DV_SLASH, &kp DV_BSLH, &hmr LSHFT DV_RBKT, OS_HMR_INNER(DV_RBRC), &hmr LSHFT DV_MINUS, OS_HMR_OUTER(DV_COLON), \
+    OS_HML_OUTER(DV_EQUAL), &hml LSHFT DV_UNDER, &hml LALT DV_LBRC, OS_HML_INNER(DV_LBKT), &kp DV_SLASH, &kp DV_BSLH, OS_HMR_INNER(DV_RBKT), &hmr LALT DV_RBRC, &hmr LSHFT DV_MINUS, OS_HMR_OUTER(DV_COLON), \
     &kp DV_TILDE,    &kp DV_PIPE,     &kp DV_GRAVE,    &kp DV_SQT,         &kp DV_MINUS,      &kp DV_PLUS,     &kp DV_DQT,          &kp DV_LT,             &kp DV_GT,            &kp DV_QMARK,  \
                                        &trans,          &trans,             &trans,              &trans,        &trans,             &trans       \
          )>;
@@ -114,7 +114,7 @@
 // ╭──────────────────┬───────────────┬────────────────────┬─────────────────┬──────────────╮   ╭────────────────────┬─────────────────┬───────────────┬──────────────────┬─────────────────────╮
      &kp N1,               &kp N2,      &kp N3,              &kp N4,           &kp N5,             &kp N6,             &kp N7,            &kp N8,        &kp N9,            &kp N0,             \
 // ├──────────────────┼───────────────┼────────────────────┼─────────────────┼──────────────┤   ├────────────────────┼─────────────────┼───────────────┼──────────────────┼─────────────────────┤
-    OS_HML_LINE_START, OS_HML_PREV_WORD, OS_HML_DEL_PREV_WORD, OS_HML_NEXT_WORD, &ok_line_end,     &kp LEFT,          &hmr LSHFT DOWN,  OS_HMR_INNER(UP), &hmr LALT RIGHT,  OS_HMR_DEL_LINE, \
+    OS_HML_LINE_START, OS_HML_PREV_WORD, OS_HML_DEL_PREV_WORD, OS_HML_NEXT_WORD, &ok_line_end,     &kp LEFT,          OS_HMR_INNER(DOWN), &hmr LALT UP,  &hmr LSHFT RIGHT,  OS_HMR_DEL_LINE, \
 // ├──────────────────┼───────────────┼────────────────────┼─────────────────┼──────────────┤   ├────────────────────┼─────────────────┼───────────────┼──────────────────┼─────────────────────┤
      &ok_back,            &ok_prev_tab_gui, &kp MEH(H),         &kp PG_UP,        &kp HOME,           &kp END,           &kp PG_DN,         &kp MEH(SPACE), &ok_next_tab_gui, &ok_forward,       \
 // ╰──────────────────┴───────────────┴────────────────────┼─────────────────┼──────────────┤   ├────────────────────┴─────────────────┴───────────────┴──────────────────┴─────────────────────╯
@@ -129,7 +129,7 @@
 // ╭────────────────────┬────────────────────┬────────────────────┬────────────────────┬────────────────────╮   ╭─────────────────┬─────────────────┬───────────────┬───────────────┬────────────────────╮
      &f1_sys 0 F1,         &f2_sys 0 F2,         &f3_sys 0 F3,         &f4_sys 0 F4,       &f5_sys 0 F5,           &f6_sys 0 F6,     &f7_sys 0 F7,   &kp F8,          &kp F9,          &f10_sys 0 F10, \
 // ├────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┤   ├─────────────────┼─────────────────┼───────────────┼───────────────┼────────────────────┤
-     &ok_mod_outer,        &kp LALT,             &ok_mod_inner,        &kp LSHFT,         &f11_sys 0 F11,           &f12_sys 0 F12,   &kp LSHFT,       &ok_mod_inner,   &kp LALT,        &ok_mod_outer,   \
+     &ok_mod_outer,        &kp LSHFT,            &kp LALT,             &ok_mod_inner,     &f11_sys 0 F11,           &f12_sys 0 F12,   &ok_mod_inner,   &kp LALT,        &kp LSHFT,       &ok_mod_outer,   \
 // ├────────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┤   ├─────────────────┼─────────────────┼───────────────┼───────────────┼────────────────────┤
      &kp C_VOL_DN,        &prev_reset 0 C_PREV,            &tog MSE,            &ok_screenshot,    &kp C_BRI_DN,            &kp C_BRI_UP,      &kp C_MUTE,      &kp C_PP,        &next_reset 0 C_NEXT,      &kp C_VOL_UP,    \
 // ╰────────────────────┴────────────────────┴────────────────────┼────────────────────┼────────────────────┤   ├─────────────────┴─────────────────┴───────────────┴───────────────┴────────────────────╯
@@ -146,7 +146,7 @@
 // ├────────────────────┼───────────────┼────────────────────┼───────────────┼────────────────────┤   ├─────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┤
      &msc SCRL_LEFT,      &mkp LCLK,        &msc SCRL_DOWN,     &mkp RCLK,     &msc SCRL_RIGHT,         &none,                &mmv MOVE_LEFT,     &mmv MOVE_DOWN,    &mmv MOVE_RIGHT,        &none,         \
 // ├────────────────────┼───────────────┼────────────────────┼───────────────┼────────────────────┤   ├─────────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┤
-     &ok_mod_outer,       &kp LALT,         &ok_mod_inner,      &kp LSHFT,      &none,                    &none,                &none,                 &none,         &none,                  &none,         \
+     &ok_mod_outer,       &kp LSHFT,        &kp LALT,           &ok_mod_inner,     &none,                    &none,                &none,                 &none,         &none,                  &none,         \
 // ╰────────────────────┴───────────────┴────────────────────┼───────────────┼────────────────────┤   ├─────────────────┴────────────────────┴────────────────────┴────────────────────┴────────────────────╯
                                                 &trans,         &none,         &mkp LCLK,               &mkp RCLK,            &tog MSE,              &trans       \
 //                                      ╰────────────────────┴───────────────┴────────────────────╯   ╰─────────────────┴────────────────────┴────────────────────╯

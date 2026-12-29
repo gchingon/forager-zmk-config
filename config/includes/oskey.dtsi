@@ -22,9 +22,9 @@
 #define OS_HMR_OUTER(k) &hmr_outer 0 k
 #define OS_HMR_DEL_LINE &hmr_del_line 0 0
 #define OS_HML_LINE_START &hml_line_start 0 0
-#define OS_HML_PREV_WORD &hml_prev_word LALT 0
-#define OS_HML_DEL_PREV_WORD &hml_del_prev_word 0 0
-#define OS_HML_NEXT_WORD &hml_next_word LSHFT 0
+#define OS_HML_PREV_WORD &hml_prev_word LSHFT 0
+#define OS_HML_DEL_PREV_WORD &hml_del_prev_word LALT 0
+#define OS_HML_NEXT_WORD &hml_next_word 0 0
 
 / {
     macros {
@@ -201,7 +201,7 @@
 
         hml_del_prev_word: hml_del_prev_word {
             compatible = "zmk,behavior-hold-tap";
-            bindings = <&ok_mod_inner>, <&ok_del_prev_word>;
+            bindings = <&kp>, <&ok_del_prev_word>;
 
             #binding-cells = <2>;
             OSKEY_HML_PROPS
@@ -209,7 +209,7 @@
 
         hml_next_word: hml_next_word {
             compatible = "zmk,behavior-hold-tap";
-            bindings = <&kp>, <&ok_next_word>;
+            bindings = <&ok_mod_inner>, <&ok_next_word>;
 
             #binding-cells = <2>;
             OSKEY_HML_PROPS
