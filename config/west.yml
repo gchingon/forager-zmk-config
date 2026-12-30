@@ -6,9 +6,9 @@ manifest:
     # Urchin keeb
     - name: duckyb
       url-base: https://github.com/duckyb
-    # Forager keeb
-    - name: carrefinho
-      url-base: https://github.com/carrefinho
+    # Forager keeb (PandaKB build: NoLogo Super nRF52840, XIAO pinout)
+    - name: pandakb
+      url-base: https://github.com/PandaKBLab
     # Extra module for battery indicator
     - name: caksoylar
       url-base: https://github.com/caksoylar
@@ -35,8 +35,8 @@ manifest:
       remote: duckyb
       revision: main
     - name: forager-zmk-module
-      remote: carrefinho
-      revision: main
+      remote: pandakb
+      revision: super-nrf52840
     - name: zmk-rgbled-widget
       remote: caksoylar
       revision: main
